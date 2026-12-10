@@ -1,0 +1,84 @@
+---
+import LanguageSelector from "@/components/LanguageSelector.astro";
+import Logo from "@/components/Logo.astro";
+import NavItem from "@/components/NavItem.astro";
+import { CTA_LINKS, SECTIONS, type NavLink } from "@/consts/navLinks";
+import { getMessages } from "@/i18n/config";
+
+interface Props {
+  links: NavLink[];
+}
+
+const { links } = Astro.props;
+const { nav, brand } = getMessages(Astro.currentLocale);
+---
+
+<header class="bg-base-100">
+  <div
+    class="mx-auto flex max-w-300 items-center justify-between gap-4 px-4 py-3 md:py-4"
+  >
+    <a href={`#${SECTIONS.home.id}`} aria-label={brand.homeLink}>
+      <Logo class="h-10 md:h-11 lg:h-14" loading="eager" />
+    </a>
+    <div class="flex items-center gap-2 md:gap-4">
+      <LanguageSelector />
+      <a href={CTA_LINKS.join} class="btn btn-accent btn-sm md:btn-md">
+        {nav.join}
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Only the link bar sticks, so the sticky area stays short on phones. -->
+<nav
+  aria-label={nav.label}
+  class="sticky top-0 z-40 bg-primary text-primary-content"
+>
+  <ul class="mx-auto flex max-w-300 justify-center px-2.5 md:px-4">
+    {
+      links.map((link) => (
+        <li class="flex flex-1 md:flex-none">
+          <NavItem
+            href={link.href}
+            sectionId={link.id}
+            class="w-full justify-center px-2 py-2 aria-[current=location]:bg-base-content md:px-5 md:py-2 lg:py-0.5"
+          >
+            {link.label}
+          </NavItem>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  // Marks the link of the section currently in view (aria-current="location").
+  const links = document.querySelectorAll<HTMLAnchorElement>(
+    "nav [data-section-link]",
+  );
+  const sections = [...links]
+    .map((link) => document.getElementById(link.dataset.sectionLink ?? ""))
+    .filter((section): section is HTMLElement => section !== null);
+
+  function setCurrent(id: string) {
+    for (const link of links) {
+      if (link.dataset.sectionLink === id) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
+  }
+
+  // A section counts as "in view" while it crosses a line ~40% down the viewport.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) setCurrent(entry.target.id);
+      }
+    },
+    { rootMargin: "-40% 0px -60% 0px" },
+  );
+  sections.forEach((section) => observer.observe(section));
+  if (sections[0]) setCurrent(sections[0].id);
+</script>

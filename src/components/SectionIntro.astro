@@ -1,0 +1,43 @@
+---
+// Eyebrow + heading + body, the text block that opens each section.
+interface Props {
+  eyebrow: string;
+  heading: string;
+  body: string;
+  /** Heading tag; sections use h2. */
+  as?: "h1" | "h2" | "h3";
+  /** Center the text (used by the Contacto invitation). */
+  centered?: boolean;
+  class?: string;
+}
+
+const {
+  eyebrow,
+  heading,
+  body,
+  as: Heading = "h2",
+  centered = false,
+  class: className,
+} = Astro.props;
+---
+
+<div
+  class:list={[
+    "flex flex-col gap-2.25 lg:gap-3",
+    centered && "items-center text-center",
+    className,
+  ]}
+>
+  <p class="text-xs leading-4 font-bold tracking-[0.12em] text-primary uppercase">
+    {eyebrow}
+  </p>
+  <Heading
+    class="text-3xl leading-8.5 font-bold text-balance text-brand-violet md:text-4xl md:leading-10 lg:text-5xl lg:leading-12 lg:tracking-[-0.02em]"
+  >
+    {heading}
+  </Heading>
+  <p class:list={["leading-6", centered && "lg:text-lg lg:leading-7"]}>
+    {body}
+  </p>
+  <slot />
+</div>

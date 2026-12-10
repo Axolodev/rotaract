@@ -1,0 +1,64 @@
+---
+// Call to action at the bottom (Contacto): an "open album" invitation.
+import Clipping from "@/components/Clipping.astro";
+import SectionIntro from "@/components/SectionIntro.astro";
+import { CTA_LINKS, SECTIONS } from "@/consts/navLinks";
+import { getMessages } from "@/i18n/config";
+
+import cuidadoEntorno from "@/assets/photos/cuidado-entorno.png";
+import retratoCampo from "@/assets/photos/retrato-campo.png";
+
+const { contact } = getMessages(Astro.currentLocale).sections;
+const photoSizes = "(min-width: 1024px) 280px, (min-width: 768px) 160px, 45vw";
+---
+
+<section id={SECTIONS.contact.id} class="scroll-mt-11 overflow-hidden bg-base-300">
+  <div class="mx-auto max-w-300 px-5 py-9 md:px-8 md:py-12 lg:px-20 lg:py-18">
+    <div class="relative">
+      <!-- Album cover peeking out behind the white sheet. -->
+      <div
+        class="absolute inset-0 rotate-3 bg-brand-cardinal lg:scale-x-102 lg:scale-y-95"
+        aria-hidden="true"
+      >
+      </div>
+      <div class="absolute inset-0 bg-base-100" aria-hidden="true"></div>
+
+      <div
+        class="relative grid grid-cols-2 items-center gap-x-4 gap-y-3.5 px-4.5 pt-6.5 pb-4 md:grid-cols-[152fr_344fr_152fr] md:px-3 md:py-7.5 lg:-mx-10 lg:grid-cols-[280fr_500fr_280fr] lg:gap-x-9 lg:px-0 lg:py-16"
+      >
+        <SectionIntro
+          eyebrow={contact.eyebrow}
+          heading={contact.heading}
+          body={contact.body}
+          centered
+          class="col-span-2 md:col-span-1 md:col-start-2 md:row-start-1"
+        >
+          <a href={CTA_LINKS.signUp} class="btn btn-accent btn-md mt-1.5 md:btn-lg">
+            {contact.cta}
+          </a>
+        </SectionIntro>
+        <Clipping
+          image={retratoCampo}
+          alt={contact.photos.field}
+          aspect="aspect-269/250"
+          paper="bg-paper-aqua -rotate-5"
+          tilt="rotate-2"
+          tape="bg-primary rotate-8 h-2.5 w-[36%] lg:h-4 lg:w-[33%]"
+          sizes={photoSizes}
+          class="md:col-start-1 md:row-start-1"
+        />
+        <Clipping
+          image={cuidadoEntorno}
+          alt={contact.photos.team}
+          aspect="aspect-270/179"
+          paper="bg-paper-peach rotate-3 lg:rotate-7"
+          tilt="-rotate-1 lg:-rotate-2"
+          tape="bg-brand-violet -rotate-2 h-2.5 w-[36%] lg:-rotate-6 lg:h-3.5 lg:w-[29%]"
+          imageClass="object-bottom"
+          sizes={photoSizes}
+          class="md:col-start-3 md:row-start-1"
+        />
+      </div>
+    </div>
+  </div>
+</section>

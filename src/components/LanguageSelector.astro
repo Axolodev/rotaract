@@ -1,0 +1,55 @@
+---
+// Lists every locale in LOCALES. With only Spanish it is a one-item menu,
+// ready for when more languages are added.
+import { Image } from "astro:assets";
+
+import chevron from "@/assets/icons/chevron-up.svg";
+import {
+  DEFAULT_LOCALE,
+  getLocaleHomeUrl,
+  getMessages,
+  isLocale,
+  LOCALES,
+} from "@/i18n/config";
+import { LOCALE_FLAGS } from "@/i18n/flags";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const current = isLocale(Astro.currentLocale)
+  ? Astro.currentLocale
+  : DEFAULT_LOCALE;
+const { locale: currentMeta } = getMessages(current);
+---
+
+<details class:list={["dropdown dropdown-end", className]}>
+  <summary
+    class="flex cursor-pointer list-none items-center gap-1.5 rounded-full border border-base-content bg-base-100 p-2 [&::-webkit-details-marker]:hidden"
+    aria-label={`${currentMeta.selectorLabel}: ${currentMeta.name}`}
+  >
+    <Image src={LOCALE_FLAGS[current]} alt="" class="size-6" />
+    <Image src={chevron} alt="" class="size-5 rotate-180" />
+  </summary>
+  <ul
+    class="dropdown-content menu z-50 mt-2 w-40 rounded-box border border-base-300 bg-base-100 p-2 shadow-md"
+  >
+    {
+      LOCALES.map((locale) => (
+        <li>
+          <a
+            href={getLocaleHomeUrl(locale)}
+            lang={locale}
+            hreflang={locale}
+            aria-current={locale === current ? "true" : undefined}
+            class="flex items-center gap-2 font-semibold"
+          >
+            <Image src={LOCALE_FLAGS[locale]} alt="" class="size-5" />
+            {getMessages(locale).locale.name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>

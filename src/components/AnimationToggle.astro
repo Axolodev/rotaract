@@ -1,0 +1,64 @@
+---
+// "Desactivar animaciones": stops the hero photo rotation and remembers the
+// choice. BaseLayout applies the saved choice before first paint.
+import { ANIMATIONS_STORAGE_KEY } from "@/consts/animations";
+import { getMessages } from "@/i18n/config";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const { sections } = getMessages(Astro.currentLocale);
+---
+
+<label
+  class:list={[
+    "flex cursor-pointer items-center gap-1.5 bg-base-100 p-1.5 lg:p-1",
+    className,
+  ]}
+>
+  <input
+    type="checkbox"
+    class="checkbox checkbox-xs md:checkbox-sm"
+    data-animation-toggle
+    data-storage-key={ANIMATIONS_STORAGE_KEY}
+  />
+  <span class="text-xs leading-[1.8] font-bold text-base-content/60">
+    {sections.hero.disableAnimations}
+  </span>
+</label>
+
+<script>
+  const root = document.documentElement;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const input of document.querySelectorAll<HTMLInputElement>(
+    "[data-animation-toggle]",
+  )) {
+    const key = input.dataset.storageKey!;
+
+    // With reduced motion on, animations are always off: show that, locked.
+    const sync = () => {
+      input.checked =
+        reducedMotion.matches || root.dataset.animations === "off";
+      input.disabled = reducedMotion.matches;
+    };
+    sync();
+    reducedMotion.addEventListener("change", sync);
+
+    input.addEventListener("change", () => {
+      if (input.checked) {
+        root.dataset.animations = "off";
+      } else {
+        delete root.dataset.animations;
+      }
+      try {
+        if (input.checked) localStorage.setItem(key, "off");
+        else localStorage.removeItem(key);
+      } catch {
+        // Storage blocked (e.g. private mode): the choice lasts for this page.
+      }
+    });
+  }
+</script>

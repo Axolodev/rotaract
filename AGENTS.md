@@ -20,3 +20,47 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## Architecture
+
+Astro 7 + Tailwind CSS v4 (via `@tailwindcss/vite`) + daisyUI 5. Theme config (the `rtc` daisyUI theme) lives in `src/styles/global.css`; there is no Tailwind config file.
+
+### Layout hierarchy
+
+```
+src/pages/*.astro
+  → src/layouts/HomeLayout.astro  (Navbar + <main> + Footer)
+    → src/layouts/BaseLayout.astro  (<html lang>, global.css, metadata)
+```
+
+### Path aliases
+
+`@/*` maps to `src/*`. Use it for all internal imports.
+
+### Strings / i18n
+
+The site is Spanish-only for now, but no copy is hardcoded in components:
+
+- All UI text lives in `src/i18n/es.json`. Read it with `getMessages(Astro.currentLocale)` from `src/i18n/config.ts`.
+- To add a language: create `<locale>.json` with the same shape, add it to `LOCALES`/`MESSAGES` in `src/i18n/config.ts` and to `i18n.locales` in `astro.config.mjs`.
+
+### Navigation
+
+`src/consts/navLinks.ts` holds `SECTIONS`, the single source for the home page's sections and their anchor ids. Navbar and Footer render `getNavLinks(locale)`; each section component in `src/components/sections/` uses its `SECTIONS.<key>.id` as its `id`. Edit `SECTIONS` to change links.
+
+`CTA_LINKS` in the same file holds where the "Únete a nosotros" / "Toma acción con nosotros" buttons point.
+
+### Components
+
+- `src/components/Clipping.astro`: the scrapbook photo (rotated colored paper + photo + tape, optionally a polaroid frame with a caption). Every section builds its photos from it; rotation/color classes are passed in.
+- `src/components/SectionIntro.astro`: eyebrow + heading + body block that opens a section.
+- `src/components/LanguageSelector.astro`: renders every locale in `LOCALES` (flags in `src/i18n/flags.ts`).
+- Images live in `src/assets/` and go through `astro:assets` (`<Image>`), never `public/`.
+
+### Style conventions
+
+Prefer Tailwind utility classes (and daisyUI theme colors) over `style=` attributes; use `style=` only for genuinely dynamic values. Brand colors are `brand-*` and hero paper tints `paper-*` (both in `@theme` in `global.css`). Font: Open Sans via the Astro Fonts API (`astro.config.mjs`).
+
+### Animations
+
+Only the hero photos are animated. Each of the 7 collage slots stacks all 7 photos (`src/consts/heroCollage.ts`) and crossfades through them with the `animate-hero-cycle` keyframes; per-photo offsets come from `--hero-delay`. Gate any animation behind the `animations-on:` variant: it only applies without `prefers-reduced-motion` and while the visitor hasn't checked "Desactivar animaciones" (stored in localStorage, applied as `data-animations="off"` on `<html>` before first paint by `BaseLayout`).

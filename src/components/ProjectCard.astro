@@ -1,0 +1,52 @@
+---
+// A project on a sheet of paper: its photo clipping and a short description.
+import type { ComponentProps } from "astro/types";
+
+import Clipping from "@/components/Clipping.astro";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  body: string;
+  photo: Omit<ComponentProps<typeof Clipping>, "class" | "caption" | "sizes">;
+  /** Photo beside the text on desktop instead of above it. */
+  horizontal?: boolean;
+  class?: string;
+}
+
+const { eyebrow, title, body, photo, horizontal = false, class: className } =
+  Astro.props;
+---
+
+<article
+  class:list={[
+    "flex flex-col gap-2 bg-base-300 px-3.5 pt-3.5 pb-5",
+    horizontal
+      ? "lg:flex-row lg:items-center lg:gap-6 lg:p-6"
+      : "lg:gap-7 lg:p-8",
+    className,
+  ]}
+>
+  <div class:list={["p-2", horizontal && "lg:w-52 lg:shrink-0"]}>
+    <Clipping
+      {...photo}
+      sizes={horizontal
+        ? "(min-width: 1024px) 200px, (min-width: 768px) 300px, 90vw"
+        : "(min-width: 1024px) 400px, (min-width: 768px) 300px, 90vw"}
+    />
+  </div>
+  <div class="flex flex-col gap-1.5 px-1.5 pt-1 lg:px-0 lg:pt-0">
+    <p class="text-xs leading-4 font-bold tracking-[0.12em] text-primary uppercase">
+      {eyebrow}
+    </p>
+    <h3
+      class:list={[
+        "text-2xl leading-7 font-bold tracking-[-0.01em]",
+        horizontal ? "lg:text-xl lg:leading-6.5" : "lg:leading-7.5",
+      ]}
+    >
+      {title}
+    </h3>
+    <p class="leading-6">{body}</p>
+  </div>
+</article>

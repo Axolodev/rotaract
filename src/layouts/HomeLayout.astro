@@ -1,0 +1,16 @@
+---
+import Footer from "@/components/Footer.astro";
+import Navbar from "@/components/Navbar.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getNavLinks } from "@/consts/navLinks";
+
+const links = getNavLinks(Astro.currentLocale);
+---
+
+<BaseLayout>
+  <Navbar links={links} />
+  <main>
+    <slot />
+  </main>
+  <Footer links={links} />
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+// A navbar/footer link with the design's hover underline (no transition:
+// only the hero photos are animated).
+interface Props {
+  href: string;
+  /** Section id, used by the navbar to mark the section in view. */
+  sectionId?: string;
+  class?: string;
+}
+
+const { href, sectionId, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  data-section-link={sectionId}
+  class:list={[
+    "group inline-flex flex-col items-center py-0.5 text-base font-semibold leading-7 whitespace-nowrap md:text-lg",
+    className,
+  ]}
+>
+  <slot />
+  <span
+    class="-mt-0.5 h-[1.5px] w-px bg-transparent group-hover:w-full group-hover:bg-current/70 group-focus-visible:w-full group-focus-visible:bg-current/70"
+    aria-hidden="true"></span>
+</a>

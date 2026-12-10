@@ -1,0 +1,92 @@
+---
+// Hero (Inicio). The only animated part of the site: each collage slot
+// crossfades through the photos (see HERO_PHOTOS). Animations stop with
+// prefers-reduced-motion or the "Desactivar animaciones" toggle.
+import AnimationToggle from "@/components/AnimationToggle.astro";
+import Clipping from "@/components/Clipping.astro";
+import { HERO_PHOTOS, HERO_SLOTS, HERO_STEP_DELAYS } from "@/consts/heroCollage";
+import { CTA_LINKS, SECTIONS } from "@/consts/navLinks";
+import { getMessages } from "@/i18n/config";
+
+const { hero } = getMessages(Astro.currentLocale).sections;
+const count = HERO_PHOTOS.length;
+---
+
+<section id={SECTIONS.home.id} class="scroll-mt-11 overflow-hidden bg-base-200">
+  <div
+    class="relative mx-auto aspect-412/536 max-w-md md:aspect-768/498 md:max-w-none lg:aspect-1200/720 lg:max-w-300"
+  >
+    <!-- Decorative collage: the photos carry no information of their own. -->
+    <div class="absolute inset-0" aria-hidden="true">
+      {
+        HERO_SLOTS.map((slotPosition, slot) => (
+          <div
+            class:list={[
+              "absolute grid w-[36%] -translate-1/2 place-items-center md:w-[30%] lg:w-[28%]",
+              slotPosition,
+            ]}
+          >
+            {HERO_PHOTOS.map((photo, index) => {
+              // Steps until this photo reaches this slot.
+              const step = (index - slot + count) % count;
+              return (
+                <Clipping
+                  image={photo.image}
+                  alt=""
+                  aspect={photo.aspect}
+                  paper={photo.paper}
+                  tilt={photo.tilt}
+                  tape={photo.tape}
+                  imageClass={photo.imageClass}
+                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 30vw, 160px"
+                  loading={step === 0 ? "eager" : "lazy"}
+                  class:list={[
+                    "col-start-1 row-start-1",
+                    photo.width,
+                    step === 0 ? "opacity-100" : "opacity-0",
+                    "animations-on:animate-hero-cycle",
+                    HERO_STEP_DELAYS[step],
+                  ]}
+                />
+              );
+            })}
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="pointer-events-none absolute inset-0 grid place-items-center">
+      <div class="pointer-events-auto relative w-65 md:w-90 lg:w-100">
+        <div
+          class="absolute inset-0 -rotate-7 scale-x-96 scale-y-120 bg-paper-sky shadow-[0_4px_4px_#00000040] md:-rotate-6 md:scale-x-109 md:scale-y-100"
+          aria-hidden="true"
+        >
+        </div>
+        <div
+          class="absolute inset-0 rotate-8 scale-x-97 scale-y-120 bg-paper-peach shadow-[0_4px_4px_#00000040] md:scale-x-106 md:scale-y-102"
+          aria-hidden="true"
+        >
+        </div>
+        <div
+          class="relative flex flex-col items-center gap-3.5 bg-brand-violet px-7 py-11 text-center text-white shadow-[0_4px_4px_#00000040] md:gap-5 md:py-9.5 lg:gap-6 lg:py-10.5"
+        >
+          <h1 class="flex flex-col gap-2 md:gap-2.5">
+            <span class="text-[43px] leading-none font-bold md:text-[54px] lg:text-6xl">
+              {hero.title}
+            </span>
+            <span
+              class="text-[21px] leading-7 font-semibold whitespace-nowrap md:text-[27px] md:leading-8 lg:text-3xl lg:leading-9"
+            >
+              {hero.subtitle}
+            </span>
+          </h1>
+          <a href={CTA_LINKS.join} class="btn btn-accent btn-sm md:btn-md lg:btn-lg">
+            {hero.cta}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <AnimationToggle class="absolute top-0 right-0 z-10" />
+  </div>
+</section>

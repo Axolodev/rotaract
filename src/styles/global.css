@@ -8,7 +8,7 @@
   --color-base-100: oklch(100% 0 0);
   --color-base-200: #fcf2f8;
   --color-base-300: #f9e4f0;
-  --color-base-content: oklch(15% 0.179 326.571);
+  --color-base-content: #4d0218;
   --color-primary: #d41367;
   --color-primary-content: oklch(96% 0.015 12.422);
   --color-secondary: #1982c4;
@@ -33,4 +33,83 @@
   --border: 1px;
   --depth: 1;
   --noise: 0;
+}
+
+@theme {
+  /* Open Sans is loaded by the Astro Fonts API (astro.config.mjs). */
+  --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Rotary brand colors (cranberry is the theme's primary/accent). */
+  --color-brand-violet: #901f93;
+  --color-brand-cardinal: #e02927;
+  --color-brand-orange: #ff7600;
+  --color-brand-sky-blue: #00a2e0;
+  --color-brand-rotary-gold: #f7a81b;
+  --color-brand-turquoise: #00adbb;
+  --color-brand-grass: #009739;
+
+  /* Soft paper tints behind the hero photos. */
+  --color-paper-coral: #fb6d61a8;
+  --color-paper-aqua: #82d4dd;
+  --color-paper-peach: #ffb38a;
+  --color-paper-amber: #fec576;
+  --color-paper-mint: #a1e0a8;
+  --color-paper-orchid: #ec9dec;
+  --color-paper-sky: #a3d2ff;
+}
+
+/*
+ * Hero photo rotation: 7 steps of 6.9s (6.3s still + 0.6s crossfade).
+ * Each photo is fully visible for one step, fades out while the next
+ * one fades in, then stays hidden for the other 6 steps.
+ * `inline` so --hero-delay (set per photo) resolves on each photo,
+ * not once on :root.
+ */
+@theme inline {
+  --animate-hero-cycle: hero-cycle 48.3s ease-in-out var(--hero-delay, 0s)
+    infinite;
+
+  @keyframes hero-cycle {
+    0%,
+    13.04% {
+      opacity: 1;
+    }
+    14.29%,
+    98.76% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+}
+
+/*
+ * Applies only while animations are allowed: the OS doesn't ask for reduced
+ * motion and the visitor hasn't checked "Desactivar animaciones"
+ * (which sets data-animations="off" on <html>).
+ */
+@custom-variant animations-on {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-animations="off"]) & {
+      @slot;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+h1,
+h2,
+h3,
+p {
+  text-wrap: pretty;
 }

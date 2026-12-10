@@ -1,0 +1,24 @@
+---
+import { Image } from "astro:assets";
+
+import logo from "@/assets/brand/logo.png";
+import { getMessages } from "@/i18n/config";
+
+interface Props {
+  /** Sizing classes; set a height and the width follows. */
+  class?: string;
+  loading?: "eager" | "lazy";
+}
+
+const { class: className, loading = "lazy" } = Astro.props;
+const { brand } = getMessages(Astro.currentLocale);
+---
+
+<Image
+  src={logo}
+  alt={brand.logoAlt}
+  class:list={["w-auto", className]}
+  widths={[200, 400]}
+  sizes="200px"
+  loading={loading}
+/>

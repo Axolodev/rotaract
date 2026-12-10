@@ -1,0 +1,55 @@
+---
+// Projects (Proyectos).
+import ProjectCard from "@/components/ProjectCard.astro";
+import SectionIntro from "@/components/SectionIntro.astro";
+import { SECTIONS } from "@/consts/navLinks";
+import { getMessages } from "@/i18n/config";
+
+import cuidadoEntorno from "@/assets/photos/cuidado-entorno.png";
+import manosALaObra from "@/assets/photos/manos-a-la-obra.png";
+
+const { projects } = getMessages(Astro.currentLocale).sections;
+---
+
+<section id={SECTIONS.projects.id} class="scroll-mt-11 bg-base-200">
+  <div
+    class="mx-auto grid max-w-300 gap-5 px-5 py-9 md:grid-cols-2 md:gap-6 md:px-8 md:py-12 lg:grid-cols-[482fr_540fr] lg:gap-x-10 lg:gap-y-8 lg:px-16 lg:py-11"
+  >
+    <SectionIntro
+      eyebrow={projects.eyebrow}
+      heading={projects.heading}
+      body={projects.body}
+      class="bg-base-300 px-4.5 py-5 md:col-span-2 md:p-6 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:rotate-1 lg:self-end lg:p-8"
+    />
+    <ProjectCard
+      eyebrow={projects.current.eyebrow}
+      title={projects.current.title}
+      body={projects.current.body}
+      photo={{
+        image: manosALaObra,
+        alt: projects.current.alt,
+        aspect: "aspect-329/220 md:aspect-280/223 lg:aspect-400/352",
+        paper: "bg-primary -rotate-2 lg:-rotate-3",
+        tilt: "rotate-1 lg:rotate-0",
+        tape: "bg-brand-sky-blue rotate-4 h-3 w-[23%] lg:rotate-6 lg:h-4 lg:w-[15%]",
+      }}
+      class="lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:rotate-[0.5deg] lg:self-center"
+    />
+    <ProjectCard
+      eyebrow={projects.past.eyebrow}
+      title={projects.past.title}
+      body={projects.past.body}
+      horizontal
+      photo={{
+        image: cuidadoEntorno,
+        alt: projects.past.alt,
+        aspect: "aspect-329/220 md:aspect-284/233 lg:aspect-191/199",
+        paper: "bg-brand-orange rotate-2 lg:-rotate-[4.6deg]",
+        tilt: "lg:rotate-3",
+        tape: "bg-primary h-3 w-[23%] lg:rotate-2 lg:h-4.5 lg:w-1/2",
+        imageClass: "object-[45%_88%]",
+      }}
+      class="lg:col-start-2 lg:row-start-2 lg:-rotate-1 lg:self-start"
+    />
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+import "@/styles/global.css";
+
+import { Font } from "astro:assets";
+
+import { ANIMATIONS_STORAGE_KEY } from "@/consts/animations";
+import { DEFAULT_LOCALE, getMessages } from "@/i18n/config";
+
+const locale = Astro.currentLocale ?? DEFAULT_LOCALE;
+const { metadata } = getMessages(locale);
+---
+
+<!doctype html>
+<html lang={locale} data-theme="rtc">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{metadata.title}</title>
+    <meta name="description" content={metadata.description} />
+    <Font cssVariable="--font-open-sans" preload />
+    <!-- Apply a saved "Desactivar animaciones" choice before first paint. -->
+    <script is:inline define:vars={{ key: ANIMATIONS_STORAGE_KEY }}>
+      try {
+        if (localStorage.getItem(key) === "off") {
+          document.documentElement.dataset.animations = "off";
+        }
+      } catch {}
+    </script>
+  </head>
+  <body class="bg-base-100 font-sans text-base-content antialiased">
+    <slot />
+  </body>
+</html>

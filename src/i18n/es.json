@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "title": "Rotaract Club Sarape Saltillo",
+    "description": "En Rotaract Club Sarape Saltillo nos organizamos para servir a nuestra comunidad, cuidar el entorno y trabajar en equipo."
+  },
+  "locale": {
+    "name": "Español",
+    "selectorLabel": "Idioma"
+  },
+  "brand": {
+    "logoAlt": "Rotaract Club Sarape Saltillo",
+    "homeLink": "Ir al inicio"
+  },
+  "nav": {
+    "label": "Secciones",
+    "home": "Inicio",
+    "about": "Nosotros",
+    "projects": "Proyectos",
+    "contact": "Contacto",
+    "join": "Únete a nosotros"
+  },
+  "sections": {
+    "hero": {
+      "title": "Rotaract",
+      "subtitle": "Club Sarape Saltillo",
+      "cta": "Toma acción con nosotros",
+      "disableAnimations": "Desactivar animaciones"
+    },
+    "about": {
+      "eyebrow": "Rotaract en acción",
+      "heading": "Servicio en acción",
+      "body": "En Rotaract Club Sarape Saltillo nos organizamos para servir a nuestra comunidad, cuidar el entorno y trabajar en equipo.",
+      "photos": {
+        "environment": {
+          "label": "Cuidado del entorno",
+          "alt": "Jóvenes sonrientes con bolsas de basura después de una limpieza al aire libre"
+        },
+        "teamwork": {
+          "label": "Trabajo en equipo",
+          "alt": "Voluntarios colocando el techo de una casa"
+        },
+        "volunteering": {
+          "label": "Voluntariado",
+          "alt": "Voluntarios con ropa de trabajo y cubrebocas en una jornada al aire libre"
+        }
+      }
+    },
+    "projects": {
+      "eyebrow": "Nuestros proyectos",
+      "heading": "Proyectos que nos unen",
+      "body": "Colaboramos en iniciativas de servicio para responder a necesidades de nuestra comunidad en Saltillo.",
+      "current": {
+        "eyebrow": "Proyecto actual",
+        "title": "Manos a la obra",
+        "body": "En las jornadas de voluntariado, sumamos tiempo y habilidades para apoyar el trabajo en comunidad.",
+        "alt": "Dos voluntarios sonrientes muestran sus manos llenas de tierra"
+      },
+      "past": {
+        "eyebrow": "Proyecto pasado",
+        "title": "Cuidado del entorno",
+        "body": "Una mirada a las actividades en equipo para cuidar los espacios que compartimos.",
+        "alt": "Jóvenes sonrientes con bolsas de basura después de una limpieza al aire libre"
+      }
+    },
+    "contact": {
+      "eyebrow": "Rotaract Club Sarape Saltillo",
+      "heading": "Hay un lugar para ti",
+      "body": "Conoce a personas que quieren hacer algo por Saltillo. Súmate a nuestros proyectos de servicio y pon tus ideas en acción.",
+      "cta": "Únete a nosotros",
+      "photos": {
+        "field": "Joven sonriendo y saludando en el campo",
+        "team": "Jóvenes sonrientes con bolsas de basura después de una limpieza al aire libre"
+      }
+    }
+  },
+  "footer": {
+    "label": "Enlaces del sitio",
+    "copyright": "© Rotaract Club Sarape Saltillo"
+  }
+}

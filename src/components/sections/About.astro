@@ -1,0 +1,64 @@
+---
+// "Servicio en acción" (Nosotros).
+import Clipping from "@/components/Clipping.astro";
+import SectionIntro from "@/components/SectionIntro.astro";
+import { SECTIONS } from "@/consts/navLinks";
+import { getMessages } from "@/i18n/config";
+
+import cuidadoEntorno from "@/assets/photos/cuidado-entorno.png";
+import jornadaVoluntariado from "@/assets/photos/jornada-voluntariado.png";
+import trabajoEnEquipo from "@/assets/photos/trabajo-en-equipo.png";
+
+const { about } = getMessages(Astro.currentLocale).sections;
+const { photos } = about;
+---
+
+<section id={SECTIONS.about.id} class="scroll-mt-11 bg-base-300">
+  <div
+    class="mx-auto grid max-w-300 gap-5 px-5 py-9 md:grid-cols-[344fr_336fr] md:items-center md:gap-6 md:px-8 md:py-12 lg:grid-cols-[537fr_513fr] lg:gap-9 lg:px-14 lg:py-15"
+  >
+    <div class="flex flex-col gap-5 lg:gap-8">
+      <SectionIntro
+        eyebrow={about.eyebrow}
+        heading={about.heading}
+        body={about.body}
+        class="bg-base-200 px-4.5 py-5 md:p-6 lg:p-8"
+      />
+      <div class="grid grid-cols-2 gap-8 pt-3 md:gap-1 lg:gap-10">
+        <Clipping
+          image={cuidadoEntorno}
+          alt={photos.environment.alt}
+          aspect="aspect-207/171"
+          paper="bg-brand-orange rotate-[2.6deg]"
+          tilt="-rotate-4"
+          tape="bg-primary rotate-10 h-4.5 w-[28%]"
+          imageClass="object-bottom"
+          caption={{ number: "01", label: photos.environment.label }}
+          sizes="(min-width: 1024px) 210px, (min-width: 768px) 130px, 40vw"
+        />
+        <Clipping
+          image={trabajoEnEquipo}
+          alt={photos.teamwork.alt}
+          aspect="aspect-200/191"
+          paper="bg-brand-sky-blue -rotate-[2.6deg]"
+          tilt="rotate-4"
+          tape="bg-brand-cardinal -rotate-6 h-4.5 w-[28%]"
+          imageClass="object-[50%_27%]"
+          caption={{ number: "02", label: photos.teamwork.label }}
+          sizes="(min-width: 1024px) 210px, (min-width: 768px) 130px, 40vw"
+        />
+      </div>
+    </div>
+    <Clipping
+      image={jornadaVoluntariado}
+      alt={photos.volunteering.alt}
+      aspect="aspect-434/377"
+      paper="bg-brand-rotary-gold rotate-[2.3deg]"
+      tilt="-rotate-2"
+      tape="bg-primary rotate-7 h-4.5 w-[22%] lg:rotate-10"
+      caption={{ number: "03", label: photos.volunteering.label }}
+      sizes="(min-width: 1024px) 440px, (min-width: 768px) 300px, 90vw"
+      class="mt-3 md:mt-0"
+    />
+  </div>
+</section>
