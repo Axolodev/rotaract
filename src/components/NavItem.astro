@@ -1,14 +1,19 @@
 ---
-// A navbar/footer link with the design's hover underline (no transition:
-// only the hero photos are animated).
+// A navbar/footer link with the design's hover underline.
 interface Props {
   href: string;
   /** Section id, used by the navbar to mark the section in view. */
   sectionId?: string;
+  /**
+   * Grow the underline from the center (0.3s ease-in-out, as in Figma)
+   * instead of showing it at once. Used by the navbar only. Off with
+   * reduced motion or "Desactivar animaciones" (`animations-on:`).
+   */
+  animated?: boolean;
   class?: string;
 }
 
-const { href, sectionId, class: className } = Astro.props;
+const { href, sectionId, animated = false, class: className } = Astro.props;
 ---
 
 <a
@@ -21,6 +26,11 @@ const { href, sectionId, class: className } = Astro.props;
 >
   <slot />
   <span
-    class="-mt-0.5 h-[1.5px] w-px bg-transparent group-hover:w-full group-hover:bg-current/70 group-focus-visible:w-full group-focus-visible:bg-current/70"
-    aria-hidden="true"></span>
+    class:list={[
+      "-mt-0.5 h-[1.5px] w-px bg-transparent group-hover:w-full group-hover:bg-current group-focus-visible:w-full group-focus-visible:bg-current/70",
+      animated &&
+        "animations-on:transition-[width,background-color] animations-on:duration-300 animations-on:ease-in-out",
+    ]}
+    aria-hidden="true"
+  ></span>
 </a>
