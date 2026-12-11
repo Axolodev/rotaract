@@ -52,6 +52,15 @@ Below `md` the sticky link bar collapses into a "Menú" hamburger button (`Navba
 
 `CTA_LINKS` in the same file holds where the "Únete a nosotros" / "Toma acción con nosotros" buttons point.
 
+### CMS (Sveltia)
+
+The site uses **Sveltia CMS** through `astro-loader-sveltia-cms`, set up as in the Scoren website. The integration in `astro.config.mjs` serves the editor at `/admin` and commits to `Axolodev/rotaract` (`main`); uploads go to `public/content`.
+
+- CMS definitions are built in code under `src/content/`: `index.ts` re-exports `collections` (`collections.ts`, folder collections, one `src/content/<name>/definition.ts` each) and `singletons` (`singletons.ts`, one `src/content/singletons/<name>.ts` next to its YAML).
+- Both lists are still empty: no content has been moved into the CMS yet, so `/admin` shows "At least one collection must be visible" until the first definition is added. To read CMS data in Astro, add a `src/content.config.ts` (`sveltiaLoader("<name>")` for collections, `file(...)` for singleton YAML).
+- All CMS field definitions must include a `label`.
+- GitHub sign-in in production needs an OAuth proxy (`backend.base_url`, a TODO in `astro.config.mjs`); locally use "Work with Local Repository" in a Chromium browser.
+
 ### Components
 
 - `src/components/Clipping.astro`: the scrapbook photo (rotated colored paper + photo + tape, optionally a polaroid frame with a caption). Every section builds its photos from it; rotation/color classes are passed in.
