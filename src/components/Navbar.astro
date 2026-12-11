@@ -18,9 +18,11 @@ const { nav, brand } = getMessages(Astro.currentLocale);
     <a href={`/`} aria-label={brand.homeLink}>
       <Logo class="h-10 md:h-11 lg:h-14" loading="eager" />
     </a>
-    <!-- Below md these move into the hamburger menu. -->
-    <div class="hidden items-center gap-4 md:flex">
-      <LanguageSelector />
+    <div class="flex items-center gap-4">
+      <!-- Below md the language selector moves into the hamburger menu. -->
+      <div class="hidden md:block">
+        <LanguageSelector />
+      </div>
       <a href={CTA_LINKS.join} class="btn btn-accent">
         {nav.join}
       </a>
@@ -31,7 +33,7 @@ const { nav, brand } = getMessages(Astro.currentLocale);
 <!--
   Only the link bar sticks, so the sticky area stays short on phones.
   Below md it collapses into a "Menú" button that opens the links as a list,
-  followed by the language selector and the join button.
+  followed by the language selector (the join button stays in the header).
   No open/close animation: only the hero photos are animated.
 -->
 <nav
@@ -84,12 +86,6 @@ const { nav, brand } = getMessages(Astro.currentLocale);
       </ul>
       <div class="flex items-center justify-center gap-3 border-t border-primary-content/20 px-4 py-3 md:hidden">
         <LanguageSelector class="dropdown-center" />
-        <a
-          href={CTA_LINKS.join}
-          class="btn border-base-100 bg-base-100 text-primary shadow-none"
-        >
-          {nav.join}
-        </a>
       </div>
     </div>
   </div>
