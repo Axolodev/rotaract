@@ -48,6 +48,8 @@ The site is Spanish-only for now, but no copy is hardcoded in components:
 
 `src/consts/navLinks.ts` holds `SECTIONS`, the single source for the home page's sections and their anchor ids. Navbar and Footer render `getNavLinks(locale)`; each section component in `src/components/sections/` uses its `SECTIONS.<key>.id` as its `id`. Edit `SECTIONS` to change links.
 
+Below `md` the sticky link bar collapses into a "Menú" hamburger button (`Navbar.astro`) that opens the links as a vertical list, followed by the language selector and the join button (hidden from the white header row below `md`); it closes on link click, Escape or a click outside. It opens without animation.
+
 `CTA_LINKS` in the same file holds where the "Únete a nosotros" / "Toma acción con nosotros" buttons point.
 
 ### Components

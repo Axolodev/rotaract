@@ -14,41 +14,86 @@ const { nav, brand } = getMessages(Astro.currentLocale);
 ---
 
 <header class="bg-base-100">
-  <div
-    class="mx-auto flex max-w-300 items-center justify-between gap-4 px-4 py-3 md:py-4"
-  >
+  <div class="mx-auto flex max-w-300 items-center justify-between gap-4 px-4 py-3 md:py-4">
     <a href={`#${SECTIONS.home.id}`} aria-label={brand.homeLink}>
       <Logo class="h-10 md:h-11 lg:h-14" loading="eager" />
     </a>
-    <div class="flex items-center gap-2 md:gap-4">
+    <!-- Below md these move into the hamburger menu. -->
+    <div class="hidden items-center gap-4 md:flex">
       <LanguageSelector />
-      <a href={CTA_LINKS.join} class="btn btn-accent btn-sm md:btn-md">
+      <a href={CTA_LINKS.join} class="btn btn-accent">
         {nav.join}
       </a>
     </div>
   </div>
 </header>
 
-<!-- Only the link bar sticks, so the sticky area stays short on phones. -->
+<!--
+  Only the link bar sticks, so the sticky area stays short on phones.
+  Below md it collapses into a "Menú" button that opens the links as a list,
+  followed by the language selector and the join button.
+  No open/close animation: only the hero photos are animated.
+-->
 <nav
   aria-label={nav.label}
   class="sticky top-0 z-40 bg-primary text-primary-content"
 >
-  <ul class="mx-auto flex max-w-300 justify-center px-2.5 md:px-4">
-    {
-      links.map((link) => (
-        <li class="flex flex-1 md:flex-none">
-          <NavItem
-            href={link.href}
-            sectionId={link.id}
-            class="w-full justify-center px-2 py-2 aria-[current=location]:bg-base-content md:px-5 md:py-2 lg:py-0.5"
-          >
-            {link.label}
-          </NavItem>
-        </li>
-      ))
-    }
-  </ul>
+  <div class="mx-auto max-w-300 md:px-4">
+    <button
+      type="button"
+      class="flex w-full cursor-pointer items-center justify-between px-4 py-2 leading-7 font-semibold md:hidden"
+      aria-expanded="false"
+      aria-controls="nav-menu"
+      data-nav-toggle
+    >
+      {nav.menu}
+      <svg
+        class="size-6"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <g data-nav-icon-open>
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </g>
+        <g data-nav-icon-close class="hidden">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </g>
+      </svg>
+    </button>
+    <div
+      id="nav-menu"
+      class="hidden border-t border-primary-content/20 data-open:block md:block md:border-0"
+    >
+      <ul class="flex flex-col md:flex-row md:justify-center">
+        {links.map((link) => (
+          <li class="flex border-b border-primary-content/20 last:border-0 md:border-0">
+            <NavItem
+              href={link.href}
+              sectionId={link.id}
+              class="w-full justify-center px-4 py-2.5 aria-[current=location]:bg-base-content md:px-5 md:py-2 lg:py-0.5"
+            >
+              {link.label}
+            </NavItem>
+          </li>
+        ))}
+      </ul>
+      <div
+        class="flex items-center justify-center gap-3 border-t border-primary-content/20 px-4 py-3 md:hidden"
+      >
+        <LanguageSelector class="dropdown-center" />
+        <a
+          href={CTA_LINKS.join}
+          class="btn border-base-100 bg-base-100 text-primary shadow-none"
+        >
+          {nav.join}
+        </a>
+      </div>
+    </div>
+  </div>
 </nav>
 
 <script>
@@ -81,4 +126,43 @@ const { nav, brand } = getMessages(Astro.currentLocale);
   );
   sections.forEach((section) => observer.observe(section));
   if (sections[0]) setCurrent(sections[0].id);
+
+  // Hamburger menu (below md).
+  const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+  const menu = document.getElementById("nav-menu");
+  const iconOpen = toggle?.querySelector("[data-nav-icon-open]");
+  const iconClose = toggle?.querySelector("[data-nav-icon-close]");
+
+  function setMenuOpen(open: boolean) {
+    if (!toggle || !menu) return;
+    toggle.setAttribute("aria-expanded", String(open));
+    menu.toggleAttribute("data-open", open);
+    iconOpen?.classList.toggle("hidden", open);
+    iconClose?.classList.toggle("hidden", !open);
+  }
+
+  const isMenuOpen = () => toggle?.getAttribute("aria-expanded") === "true";
+
+  toggle?.addEventListener("click", () => setMenuOpen(!isMenuOpen()));
+
+  // Close after choosing a section.
+  menu?.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("a")) setMenuOpen(false);
+  });
+
+  // Close on Escape (focus back on the button) or on a click outside.
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isMenuOpen()) {
+      setMenuOpen(false);
+      toggle?.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (
+      isMenuOpen() &&
+      !toggle?.parentElement?.contains(event.target as Node)
+    ) {
+      setMenuOpen(false);
+    }
+  });
 </script>

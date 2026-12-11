@@ -24,7 +24,7 @@ const current = isLocale(Astro.currentLocale)
 const { locale: currentMeta } = getMessages(current);
 ---
 
-<details class:list={["dropdown dropdown-end", className]}>
+<details class:list={["dropdown", className ?? "dropdown-end"]}>
   <summary
     class="flex cursor-pointer list-none items-center gap-1.5 rounded-full border border-base-content bg-base-100 p-2 [&::-webkit-details-marker]:hidden"
     aria-label={`${currentMeta.selectorLabel}: ${currentMeta.name}`}
@@ -33,7 +33,7 @@ const { locale: currentMeta } = getMessages(current);
     <Image src={chevron} alt="" class="size-5 rotate-180" />
   </summary>
   <ul
-    class="dropdown-content menu z-50 mt-2 w-40 rounded-box border border-base-300 bg-base-100 p-2 shadow-md"
+    class="dropdown-content menu z-50 mt-2 w-40 rounded-box border border-base-300 bg-base-100 p-2 text-base-content shadow-md"
   >
     {
       LOCALES.map((locale) => (
