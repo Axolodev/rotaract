@@ -59,32 +59,6 @@
 }
 
 /*
- * Hero photo rotation: 7 steps of 6.9s (6.3s still + 0.6s crossfade).
- * Each photo is fully visible for one step, fades out while the next
- * one fades in, then stays hidden for the other 6 steps.
- * `inline` so --hero-delay (set per photo) resolves on each photo,
- * not once on :root.
- */
-@theme inline {
-  --animate-hero-cycle: hero-cycle 48.3s ease-in-out var(--hero-delay, 0s)
-    infinite;
-
-  @keyframes hero-cycle {
-    0%,
-    13.04% {
-      opacity: 1;
-    }
-    14.29%,
-    98.76% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 1;
-    }
-  }
-}
-
-/*
  * Applies only while animations are allowed: the OS doesn't ask for reduced
  * motion and the visitor hasn't checked "Desactivar animaciones"
  * (which sets data-animations="off" on <html>).

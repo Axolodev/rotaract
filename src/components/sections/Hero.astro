@@ -1,15 +1,15 @@
 ---
 // Hero (Inicio). The only animated part of the site: each collage slot
-// crossfades through the photos (see HERO_PHOTOS). Animations stop with
-// prefers-reduced-motion or the "Desactivar animaciones" toggle.
+// crossfades through the photos (see HERO_PHOTOS), each photo staying a
+// random 3-5s. Animations stop with prefers-reduced-motion or the
+// "Desactivar animaciones" toggle.
 import AnimationToggle from "@/components/AnimationToggle.astro";
 import Clipping from "@/components/Clipping.astro";
-import { HERO_PHOTOS, HERO_SLOTS, HERO_STEP_DELAYS } from "@/consts/heroCollage";
+import { HERO_PHOTOS, HERO_SLOTS } from "@/consts/heroCollage";
 import { CTA_LINKS, SECTIONS } from "@/consts/navLinks";
 import { getMessages } from "@/i18n/config";
 
 const { hero } = getMessages(Astro.currentLocale).sections;
-const count = HERO_PHOTOS.length;
 ---
 
 <section id={SECTIONS.home.id} class="scroll-mt-11 overflow-hidden bg-base-200">
@@ -21,35 +21,34 @@ const count = HERO_PHOTOS.length;
       {
         HERO_SLOTS.map((slotPosition, slot) => (
           <div
+            data-hero-slot
             class:list={[
               "absolute grid w-[36%] -translate-1/2 place-items-center md:w-[30%] lg:w-[28%]",
               slotPosition,
             ]}
           >
-            {HERO_PHOTOS.map((photo, index) => {
-              // Steps until this photo reaches this slot.
-              const step = (index - slot + count) % count;
-              return (
-                <Clipping
-                  image={photo.image}
-                  alt=""
-                  aspect={photo.aspect}
-                  paper={photo.paper}
-                  tilt={photo.tilt}
-                  tape={photo.tape}
-                  imageClass={photo.imageClass}
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 30vw, 160px"
-                  loading={step === 0 ? "eager" : "lazy"}
-                  class:list={[
-                    "col-start-1 row-start-1",
-                    photo.width,
-                    step === 0 ? "opacity-100" : "opacity-0",
-                    "animations-on:animate-hero-cycle",
-                    HERO_STEP_DELAYS[step],
-                  ]}
-                />
-              );
-            })}
+            {HERO_PHOTOS.map((photo, index) => (
+              // Slot `n` starts on photo `n`; the script below moves
+              // data-active to the next photo.
+              <Clipping
+                image={photo.image}
+                alt=""
+                aspect={photo.aspect}
+                paper={photo.paper}
+                tilt={photo.tilt}
+                tape={photo.tape}
+                imageClass={photo.imageClass}
+                sizes="(min-width: 1024px) 340px, (min-width: 768px) 30vw, 160px"
+                loading={index === slot ? "eager" : "lazy"}
+                data-hero-photo
+                data-active={index === slot ? "" : undefined}
+                class:list={[
+                  "col-start-1 row-start-1 opacity-0 data-active:opacity-100",
+                  "animations-on:transition-opacity animations-on:duration-600 animations-on:ease-in-out",
+                  photo.width,
+                ]}
+              />
+            ))}
           </div>
         ))
       }
@@ -90,3 +89,70 @@ const count = HERO_PHOTOS.length;
     <AnimationToggle class="absolute top-0 right-0 z-10" />
   </div>
 </section>
+
+<script>
+  import {
+    HERO_FADE_MS,
+    HERO_HOLD_MAX_MS,
+    HERO_HOLD_MIN_MS,
+  } from "@/consts/animations";
+
+  const root = document.documentElement;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const animationsAllowed = () =>
+    !reducedMotion.matches && root.dataset.animations !== "off";
+
+  /** A new hold time, drawn each time a photo enters a slot. */
+  const randomHold = () =>
+    HERO_HOLD_MIN_MS + Math.random() * (HERO_HOLD_MAX_MS - HERO_HOLD_MIN_MS);
+
+  const slots = [
+    ...document.querySelectorAll<HTMLElement>("[data-hero-slot]"),
+  ].map((element) => {
+    const photos = [
+      ...element.querySelectorAll<HTMLElement>("[data-hero-photo]"),
+    ];
+    return {
+      photos,
+      current: Math.max(
+        photos.findIndex((photo) => photo.hasAttribute("data-active")),
+        0,
+      ),
+      timer: undefined as number | undefined,
+    };
+  });
+
+  type Slot = (typeof slots)[number];
+
+  /** Waits `delay` ms, then crossfades the slot to its next photo. */
+  function schedule(slot: Slot, delay: number) {
+    window.clearTimeout(slot.timer);
+    slot.timer = window.setTimeout(() => {
+      slot.photos[slot.current].removeAttribute("data-active");
+      slot.current = (slot.current + 1) % slot.photos.length;
+      slot.photos[slot.current].setAttribute("data-active", "");
+      // The new photo's hold starts once it has fully faded in.
+      schedule(slot, HERO_FADE_MS + randomHold());
+    }, delay);
+  }
+
+  function update() {
+    for (const slot of slots) {
+      if (animationsAllowed()) {
+        if (slot.timer === undefined) schedule(slot, randomHold());
+      } else {
+        window.clearTimeout(slot.timer);
+        slot.timer = undefined;
+      }
+    }
+  }
+
+  update();
+  reducedMotion.addEventListener("change", update);
+  // React to the "Desactivar animaciones" checkbox.
+  new MutationObserver(update).observe(root, {
+    attributes: true,
+    attributeFilter: ["data-animations"],
+  });
+</script>

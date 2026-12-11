@@ -10,8 +10,8 @@ import trabajoEnEquipo from "@/assets/photos/trabajo-en-equipo.png";
 
 /**
  * The hero collage: 7 slots, each cycling through the 7 photos.
- * Slot `n` starts on photo `n` and moves to the next one every 6.9s,
- * so all photos are always on screen, each in a different slot.
+ * Slot `n` starts on photo `n` and moves to the next one after a random
+ * hold (see HERO_HOLD_* in ./animations.ts). Slots run independently.
  *
  * Classes are written out in full so Tailwind can find them.
  */
@@ -52,7 +52,6 @@ export const HERO_PHOTOS: HeroPhoto[] = [
     paper: "bg-paper-peach rotate-7",
     tilt: "-rotate-2",
     tape: "bg-brand-violet -rotate-6 aspect-100/18 w-[30%]",
-    imageClass: "object-bottom",
   },
   {
     image: manosALaObra,
@@ -98,19 +97,4 @@ export const HERO_SLOTS: string[] = [
   "left-[53%] top-[85%] md:left-[42%] md:top-[74%] lg:top-[75%]",
   "left-[84%] top-[82%] md:left-[63%] md:top-[72%] lg:top-[71%]",
   "left-[86%] top-[47%] md:left-[85%] md:top-[72%] lg:top-[74%]",
-];
-
-/**
- * Delay for a photo that is shown `step` steps after page load, read by
- * --animate-hero-cycle. Negative delays start the shared 48.3s cycle
- * part-way through.
- */
-export const HERO_STEP_DELAYS: string[] = [
-  "[--hero-delay:0s]",
-  "[--hero-delay:-41.4s]",
-  "[--hero-delay:-34.5s]",
-  "[--hero-delay:-27.6s]",
-  "[--hero-delay:-20.7s]",
-  "[--hero-delay:-13.8s]",
-  "[--hero-delay:-6.9s]",
 ];
