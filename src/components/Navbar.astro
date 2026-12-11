@@ -2,7 +2,7 @@
 import LanguageSelector from "@/components/LanguageSelector.astro";
 import Logo from "@/components/Logo.astro";
 import NavItem from "@/components/NavItem.astro";
-import { CTA_LINKS, SECTIONS, type NavLink } from "@/consts/navLinks";
+import { CTA_LINKS, type NavLink } from "@/consts/navLinks";
 import { getMessages } from "@/i18n/config";
 
 interface Props {
@@ -15,7 +15,7 @@ const { nav, brand } = getMessages(Astro.currentLocale);
 
 <header class="bg-base-100">
   <div class="mx-auto flex max-w-300 items-center justify-between gap-4 px-4 py-3 md:py-4">
-    <a href={`#${SECTIONS.home.id}`} aria-label={brand.homeLink}>
+    <a href={`/`} aria-label={brand.homeLink}>
       <Logo class="h-10 md:h-11 lg:h-14" loading="eager" />
     </a>
     <!-- Below md these move into the hamburger menu. -->
@@ -82,9 +82,7 @@ const { nav, brand } = getMessages(Astro.currentLocale);
           </li>
         ))}
       </ul>
-      <div
-        class="flex items-center justify-center gap-3 border-t border-primary-content/20 px-4 py-3 md:hidden"
-      >
+      <div class="flex items-center justify-center gap-3 border-t border-primary-content/20 px-4 py-3 md:hidden">
         <LanguageSelector class="dropdown-center" />
         <a
           href={CTA_LINKS.join}

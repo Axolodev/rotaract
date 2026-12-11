@@ -6,7 +6,7 @@ import { getMessages } from "@/i18n/config";
  * Edit here to rename, reorder, or remove links.
  */
 export const SECTIONS = {
-  home: { id: "inicio" },
+  home: { id: "" },
   about: { id: "nosotros" },
   projects: { id: "proyectos" },
   contact: { id: "contacto" },
