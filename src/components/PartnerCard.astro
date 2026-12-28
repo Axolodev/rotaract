@@ -1,0 +1,39 @@
+---
+// A partner's logo on a white card taped over a strip of colored paper.
+import { Image } from "astro:assets";
+
+import type { Partner } from "@/consts/partners";
+
+interface Props {
+  partner: Partner;
+  /** Color of the paper and the tape, e.g. "bg-primary". */
+  color: string;
+  /** Rotation of the whole card. */
+  tilt?: string;
+  class?: string;
+}
+
+const { partner, color, tilt, class: className } = Astro.props;
+---
+
+<div class:list={["relative aspect-353/100", color, tilt, className]}>
+  <div
+    class="absolute inset-x-[1%] inset-y-0 grid rotate-3 place-items-center bg-base-100 drop-shadow-[1px_4px_4px_#4d02171f]"
+  >
+    <Image
+      src={partner.logo}
+      alt={partner.name}
+      widths={[260, 430, 640]}
+      sizes="(min-width: 1200px) 320px, 200px"
+      class="max-h-1/2 w-[62%] -rotate-1 object-contain"
+    />
+  </div>
+  <div
+    class:list={[
+      "absolute top-[-9%] left-[39.5%] h-[16%] w-[22.7%] rotate-1",
+      color,
+    ]}
+    aria-hidden="true"
+  >
+  </div>
+</div>

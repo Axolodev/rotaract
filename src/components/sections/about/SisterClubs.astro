@@ -1,0 +1,25 @@
+---
+// "Hermanamientos": a postcard per sister club.
+import Postcard from "@/components/Postcard.astro";
+import SectionIntro from "@/components/SectionIntro.astro";
+import { SECTIONS } from "@/consts/navLinks";
+import { SISTER_CLUBS } from "@/consts/sisterClubs";
+import { getMessages } from "@/i18n/config";
+
+const { sisterClubs } = getMessages(Astro.currentLocale).aboutPage;
+---
+
+<section data-nav-section={SECTIONS.about.id} class="overflow-hidden bg-base-300">
+  <div
+    class="mx-auto grid max-w-311 gap-5 px-5 py-9 md:grid-cols-2 md:items-center md:gap-x-6 md:gap-y-7 md:px-8 md:py-12 wide:gap-10 wide:px-15 wide:py-20"
+  >
+    <SectionIntro
+      eyebrow={sisterClubs.eyebrow}
+      heading={sisterClubs.heading}
+      body={sisterClubs.body}
+      display
+      class="justify-center gap-3.25! bg-base-100 px-5 py-6 drop-shadow-[1px_4px_4px_#4d02171f] md:min-h-117 wide:min-h-92.5 wide:px-7.5 md:[&_h2]:text-[34px] wide:[&_h2]:text-[53px]"
+    />
+    {SISTER_CLUBS.map((club) => <Postcard club={club} />)}
+  </div>
+</section>

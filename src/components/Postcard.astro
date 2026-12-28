@@ -1,0 +1,91 @@
+---
+/**
+ * A postcard from a sister club: photo, stamp with postmark and the club's
+ * name on ruled lines. Vertical in narrow columns and horizontal from 32rem
+ * of available width (container query, not the viewport).
+ */
+import { Image } from "astro:assets";
+
+import postmarkInner from "@/assets/icons/postmark-inner.svg";
+import postmarkOuter from "@/assets/icons/postmark-outer.svg";
+import CroppedPhoto from "@/components/CroppedPhoto.astro";
+import type { SisterClub } from "@/consts/sisterClubs";
+import { getMessages } from "@/i18n/config";
+
+interface Props {
+  club: SisterClub;
+}
+
+const { club } = Astro.props;
+const { sisterClubs } = getMessages(Astro.currentLocale).aboutPage;
+---
+
+<article class="@container">
+  <div
+    class="relative mx-auto max-w-85 px-2.5 py-4.5 @lg:max-w-140 @lg:px-2.75 @lg:py-5.5"
+  >
+    <div
+      class="absolute inset-x-2.25 inset-y-4.5 rotate-[1.5deg] bg-brand-sky-blue @lg:inset-x-0.5 @lg:inset-y-5 @lg:rotate-2"
+      aria-hidden="true"
+    >
+    </div>
+    <div
+      class="relative flex -rotate-[1.5deg] flex-col gap-3.5 bg-base-100 p-3 drop-shadow-[1px_4px_4px_#4d02171f] @lg:-rotate-2 @lg:flex-row @lg:gap-3"
+    >
+      <CroppedPhoto
+        image={club.photo}
+        alt={sisterClubs.photoAlt.replace("{club}", club.name)}
+        crop={club.photoCrop}
+        sizes="520px"
+        class="aspect-296/204 @lg:aspect-240/302 @lg:w-60 @lg:shrink-0"
+      />
+      <div
+        class="flex min-w-0 flex-col items-end justify-between pb-1.5 @lg:flex-1 @lg:pb-7"
+      >
+        <!-- Stamp and postmark; the year is repeated in the text below. -->
+        <div class="relative h-24.5 w-38.5" aria-hidden="true">
+          <div
+            class="absolute top-0 right-0 bg-brand-sky-blue p-1.5 drop-shadow-[1px_4px_4px_#4d02171f]"
+          >
+            <CroppedPhoto
+              image={club.stamp}
+              alt=""
+              crop={club.stampCrop}
+              sizes="110px"
+              class="h-19 w-16"
+            />
+          </div>
+          <div
+            class="absolute top-3.25 left-1.75 grid size-19.5 -rotate-12 place-items-center"
+          >
+            <Image src={postmarkOuter} alt="" class="col-start-1 row-start-1" />
+            <Image src={postmarkInner} alt="" class="col-start-1 row-start-1" />
+            <span
+              class="col-start-1 row-start-1 text-[15px] leading-5 font-bold text-brand-violet"
+            >
+              {club.since}
+            </span>
+          </div>
+        </div>
+        <div class="w-full">
+          <h3
+            class="min-h-9 border-b border-primary text-[26px] leading-8.5 font-bold"
+          >
+            {club.name}
+          </h3>
+          <ul
+            class="min-h-10.5 list-disc border-b border-primary pt-4 pl-6 leading-6"
+          >
+            <li>{sisterClubs.since.replace("{year}", String(club.since))}</li>
+          </ul>
+          <div class="h-10.5 border-b border-primary" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="absolute top-2.5 left-1/2 h-5 w-21 -translate-x-1/2 rotate-[2.5deg] bg-primary @lg:top-3.5 @lg:rotate-2"
+      aria-hidden="true"
+    >
+    </div>
+  </div>
+</article>

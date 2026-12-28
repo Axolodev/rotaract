@@ -1,0 +1,21 @@
+---
+import HomeLayout from "@/layouts/HomeLayout.astro";
+import ClubIntro from "@/components/sections/about/ClubIntro.astro";
+import RotaryMembership from "@/components/sections/about/RotaryMembership.astro";
+import Partners from "@/components/sections/about/Partners.astro";
+import SisterClubs from "@/components/sections/about/SisterClubs.astro";
+import Impact from "@/components/sections/about/Impact.astro";
+import ContactCTA from "@/components/sections/ContactCTA.astro";
+import { getMessages } from "@/i18n/config";
+
+const { metadata } = getMessages(Astro.currentLocale).aboutPage;
+---
+
+<HomeLayout title={metadata.title} description={metadata.description}>
+  <ClubIntro />
+  <RotaryMembership />
+  <Partners />
+  <SisterClubs />
+  <Impact />
+  <ContactCTA />
+</HomeLayout>

@@ -4,10 +4,15 @@ import Navbar from "@/components/Navbar.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getNavLinks } from "@/consts/navLinks";
 
-const links = getNavLinks(Astro.currentLocale);
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const links = getNavLinks(Astro.currentLocale, Astro.url.pathname);
 ---
 
-<BaseLayout>
+<BaseLayout {...Astro.props}>
   <Navbar links={links} />
   <main>
     <slot />

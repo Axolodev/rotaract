@@ -6,8 +6,16 @@ import { Font } from "astro:assets";
 import { ANIMATIONS_STORAGE_KEY } from "@/consts/animations";
 import { DEFAULT_LOCALE, getMessages } from "@/i18n/config";
 
+interface Props {
+  /** Default to the site-wide metadata. */
+  title?: string;
+  description?: string;
+}
+
 const locale = Astro.currentLocale ?? DEFAULT_LOCALE;
 const { metadata } = getMessages(locale);
+const { title = metadata.title, description = metadata.description } =
+  Astro.props;
 ---
 
 <!doctype html>
@@ -19,8 +27,8 @@ const { metadata } = getMessages(locale);
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
-    <title>{metadata.title}</title>
-    <meta name="description" content={metadata.description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <Font cssVariable="--font-open-sans" preload />
     <!-- Apply a saved "Desactivar animaciones" choice before first paint. -->
     <script is:inline define:vars={{ key: ANIMATIONS_STORAGE_KEY }}>

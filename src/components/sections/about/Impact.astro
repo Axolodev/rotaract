@@ -1,0 +1,49 @@
+---
+// "Nuestras causas e impacto": leads to the projects on the home page.
+import Clipping from "@/components/Clipping.astro";
+import SectionIntro from "@/components/SectionIntro.astro";
+import { getSectionHref, SECTIONS } from "@/consts/navLinks";
+import { getMessages } from "@/i18n/config";
+
+import cuidadoEntorno from "@/assets/photos/cuidado-entorno.png";
+
+const { impact } = getMessages(Astro.currentLocale).aboutPage;
+const projectsHref = getSectionHref(
+  "projects",
+  Astro.currentLocale,
+  Astro.url.pathname,
+);
+---
+
+<section data-nav-section={SECTIONS.about.id} class="overflow-hidden bg-base-200">
+  <div
+    class="mx-auto grid max-w-311 items-center gap-6 px-5 py-9 md:grid-cols-[336fr_344fr] md:px-8 md:py-12 wide:grid-cols-[525fr_559fr] wide:gap-10 wide:px-15 wide:py-10"
+  >
+    <div
+      class="mx-auto w-full max-w-90 px-[2.8%] py-[3.8%] md:max-w-none wide:max-w-122"
+    >
+      <Clipping
+        image={cuidadoEntorno}
+        alt={impact.photoAlt}
+        aspect="aspect-478/338"
+        crop="w-[135.11%] left-[-33.33%] top-[-9.9%]"
+        underlay="bg-brand-turquoise -rotate-5"
+        paper="bg-brand-orange rotate-4"
+        tilt="-rotate-[1.5deg]"
+        tape="bg-primary rotate-[2.5deg] aspect-110/24 w-[24%] ml-[2.6%]"
+        frame="bg-base-100 p-[3.5%] drop-shadow-[1px_4px_4px_#4d02171f]"
+        sizes="(min-width: 1200px) 580px, (min-width: 768px) 60vw, 120vw"
+      />
+    </div>
+    <SectionIntro
+      heading={impact.heading}
+      body={impact.body}
+      display
+      class="gap-4! bg-base-100 px-4.5 py-6 md:px-6 md:py-7 wide:gap-5! wide:px-10 wide:py-9"
+    >
+      <a href={projectsHref} class="btn btn-accent btn-lg self-start wide:self-end">
+        {impact.cta}
+      </a>
+    </SectionIntro>
+  </div>
+</section>

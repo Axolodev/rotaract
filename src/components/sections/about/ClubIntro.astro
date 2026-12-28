@@ -1,0 +1,55 @@
+---
+// "Somos Rotaract Sarape Saltillo": opening section of /nosotros.
+import Clipping from "@/components/Clipping.astro";
+import { SECTIONS } from "@/consts/navLinks";
+import { getMessages } from "@/i18n/config";
+
+import jornadaVoluntariado from "@/assets/photos/jornada-voluntariado.png";
+
+const { intro } = getMessages(Astro.currentLocale).aboutPage;
+---
+
+<section id={SECTIONS.about.id} class="scroll-mt-11 overflow-hidden bg-base-200">
+  <div
+    class="mx-auto grid max-w-311 gap-8 px-5 py-9 md:grid-cols-[332fr_348fr] md:items-center md:gap-6 md:px-8 md:py-12 wide:grid-cols-[538fr_526fr] wide:items-start wide:gap-15 wide:p-15"
+  >
+    <div class="flex flex-col gap-5 md:gap-6 wide:gap-7">
+      <div class="flex flex-col gap-3 wide:gap-4.25">
+        <p
+          class="text-[13px] leading-4.25 font-bold tracking-[0.12em] text-primary uppercase"
+        >
+          {intro.eyebrow}
+        </p>
+        <h1
+          class="text-[38px] leading-[43px] font-bold text-brand-violet md:text-[42px] md:leading-[47px] wide:text-6xl wide:leading-[67px] wide:tracking-[-0.035em]"
+        >
+          {intro.heading}
+        </h1>
+        <p class="text-lg leading-7 wide:text-2xl wide:leading-8">
+          {intro.body}
+        </p>
+      </div>
+      <div class="h-1.25 w-24.25 bg-primary" aria-hidden="true"></div>
+      <p
+        class="flex gap-2 text-[13px] leading-4 font-bold tracking-[0.09em] text-brand-violet uppercase"
+      >
+        <span>{intro.place}</span>
+        <span aria-hidden="true">/</span>
+        <span>{intro.since}</span>
+      </p>
+    </div>
+    <div class="order-first px-[2.4%] py-[2.8%] md:order-last">
+      <Clipping
+        image={jornadaVoluntariado}
+        alt={intro.photoAlt}
+        aspect="aspect-500/434"
+        underlay="bg-base-300 rotate-1 scale-x-104 scale-y-103"
+        paper="bg-brand-rotary-gold rotate-[3.6deg] scale-x-98"
+        tilt="-rotate-3"
+        tape="bg-primary -rotate-3 aspect-6/1 w-[24%]"
+        sizes="(min-width: 1200px) 500px, (min-width: 768px) 45vw, 90vw"
+        loading="eager"
+      />
+    </div>
+  </div>
+</section>
