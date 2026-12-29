@@ -1,13 +1,15 @@
 ---
 // Eyebrow + heading + body, the text block that opens each section.
 interface Props {
-  eyebrow: string;
+  eyebrow?: string;
   heading: string;
   body: string;
   /** Heading tag; sections use h2. */
   as?: "h1" | "h2" | "h3";
   /** Center the text (used by the Contacto invitation). */
   centered?: boolean;
+  /** Larger text from `wide:`, as in the /nosotros design. */
+  display?: boolean;
   class?: string;
 }
 
@@ -17,6 +19,7 @@ const {
   body,
   as: Heading = "h2",
   centered = false,
+  display = false,
   class: className,
 } = Astro.props;
 ---
@@ -28,15 +31,35 @@ const {
     className,
   ]}
 >
-  <p class="text-xs leading-4 font-bold tracking-[0.12em] text-primary uppercase">
-    {eyebrow}
-  </p>
+  {
+    eyebrow && (
+      <p
+        class:list={[
+          "text-xs leading-4 font-bold text-primary uppercase",
+          display ? "tracking-[2px]" : "tracking-[0.12em]",
+        ]}
+      >
+        {eyebrow}
+      </p>
+    )
+  }
   <Heading
-    class="text-3xl leading-8.5 font-bold text-balance text-brand-violet md:text-4xl md:leading-10 lg:text-5xl lg:leading-12 lg:tracking-[-0.02em]"
+    class:list={[
+      "text-3xl leading-8.5 font-bold text-balance text-brand-violet md:text-4xl md:leading-10",
+      display
+        ? "wide:text-[53px] wide:leading-14.5 wide:tracking-[-1.5px]"
+        : "lg:text-5xl lg:leading-12 lg:tracking-[-0.02em]",
+    ]}
   >
     {heading}
   </Heading>
-  <p class:list={["leading-6", centered && "lg:text-lg lg:leading-7"]}>
+  <p
+    class:list={[
+      "leading-6",
+      centered && "lg:text-lg lg:leading-7",
+      display && "wide:text-lg wide:leading-7",
+    ]}
+  >
     {body}
   </p>
   <slot />

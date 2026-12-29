@@ -96,9 +96,10 @@ const { nav, brand } = getMessages(Astro.currentLocale);
   const links = document.querySelectorAll<HTMLAnchorElement>(
     "nav [data-section-link]",
   );
-  const sections = [...links]
-    .map((link) => document.getElementById(link.dataset.sectionLink ?? ""))
-    .filter((section): section is HTMLElement => section !== null);
+  // Sections without a link of their own name one with data-nav-section.
+  const sections = document.querySelectorAll<HTMLElement>("main > section");
+  const linkIdOf = (section: HTMLElement) =>
+    section.dataset.navSection ?? section.id;
 
   function setCurrent(id: string) {
     for (const link of links) {
@@ -114,13 +115,13 @@ const { nav, brand } = getMessages(Astro.currentLocale);
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) setCurrent(entry.target.id);
+        if (entry.isIntersecting) setCurrent(linkIdOf(entry.target as HTMLElement));
       }
     },
     { rootMargin: "-40% 0px -60% 0px" },
   );
   sections.forEach((section) => observer.observe(section));
-  if (sections[0]) setCurrent(sections[0].id);
+  if (sections[0]) setCurrent(linkIdOf(sections[0]));
 
   // Hamburger menu (below md).
   const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");

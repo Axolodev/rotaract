@@ -39,6 +39,9 @@
   /* Open Sans is loaded by the Astro Fonts API (astro.config.mjs). */
   --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
 
+  /* From here the /nosotros page uses its desktop design. */
+  --breakpoint-wide: 75rem;
+
   /* Rotary brand colors (cranberry is the theme's primary/accent). */
   --color-brand-violet: #901f93;
   --color-brand-cardinal: #e02927;
@@ -47,6 +50,7 @@
   --color-brand-rotary-gold: #f7a81b;
   --color-brand-turquoise: #00adbb;
   --color-brand-grass: #009739;
+  --color-brand-royal-blue: #17458f;
 
   /* Soft paper tints behind the hero photos. */
   --color-paper-coral: #fb6d61a8;

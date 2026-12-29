@@ -15,8 +15,9 @@
     "label": "Secciones",
     "menu": "Menú",
     "home": "Inicio",
-    "about": "Nosotros",
     "projects": "Proyectos",
+    "about": "Nosotros",
+    "partners": "Partners",
     "contact": "Contacto",
     "join": "Únete a nosotros"
   },
@@ -72,6 +73,48 @@
         "field": "Joven sonriendo y saludando en el campo",
         "team": "Jóvenes sonrientes con bolsas de basura después de una limpieza al aire libre"
       }
+    }
+  },
+  "aboutPage": {
+    "metadata": {
+      "title": "Nosotros | Rotaract Club Sarape Saltillo",
+      "description": "Conoce a Rotaract Club Sarape Saltillo: quiénes somos, nuestros partners y los clubes con los que estamos hermanados."
+    },
+    "intro": {
+      "eyebrow": "Quiénes somos",
+      "heading": "Somos Rotaract Sarape Saltillo",
+      "body": "Nuestro club fue fundado en Saltillo, Coahuila en el 2021. Desde entonces, apoyamos a comunidades locales con nuestros proyectos.",
+      "place": "Saltillo, Coahuila",
+      "since": "Desde 2021",
+      "photoAlt": "Voluntarios con ropa de trabajo y cubrebocas en una jornada al aire libre"
+    },
+    "rotary": {
+      "heading": "Formamos parte de Rotary International",
+      "body": "Somos parte de la red de clubes de",
+      "linkLabel": "Rotary International",
+      "logoAlt": "Rotary International"
+    },
+    "partners": {
+      "eyebrow": "Rotaract · Red de alianzas",
+      "heading": "Nuestros partners",
+      "body": "Contamos con el apoyo de diversas empresas y organizaciones",
+      "photo": {
+        "label": "Archivo del club",
+        "alt": "Voluntarios con ropa de trabajo y cubrebocas bajo una carpa"
+      }
+    },
+    "sisterClubs": {
+      "eyebrow": "Rotaract · Clubes hermanos",
+      "heading": "Hermanamientos",
+      "body": "Uniendo esfuerzos con nuestros clubes hermanos logramos crear más impacto",
+      "since": "Hermanados desde {year}",
+      "photoAlt": "Voluntarios de {club}"
+    },
+    "impact": {
+      "heading": "Nuestras causas e\u00a0impacto",
+      "body": "Descubre nuestros proyectos pasados, y aprende sobre el impacto que hemos tenido en nuestra comunidad",
+      "cta": "Conoce nuestros proyectos",
+      "photoAlt": "Jóvenes sonrientes con bolsas de basura después de una limpieza al aire libre"
     }
   },
   "footer": {

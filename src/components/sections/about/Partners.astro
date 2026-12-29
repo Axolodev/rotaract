@@ -1,0 +1,79 @@
+---
+// "Nuestros partners": logos taped to the page.
+import CroppedPhoto from "@/components/CroppedPhoto.astro";
+import PartnerCard from "@/components/PartnerCard.astro";
+import SectionIntro from "@/components/SectionIntro.astro";
+import { SECTIONS } from "@/consts/navLinks";
+import { PARTNERS } from "@/consts/partners";
+import { getMessages } from "@/i18n/config";
+
+import jornadaVoluntariado from "@/assets/photos/jornada-voluntariado.png";
+
+const { partners } = getMessages(Astro.currentLocale).aboutPage;
+
+/** Paper color and rotation of each card; repeats if there are more partners. */
+const CARD_STYLES = [
+  { color: "bg-primary", tilt: "-rotate-2" },
+  { color: "bg-brand-grass", tilt: "-rotate-1" },
+  { color: "bg-brand-turquoise", tilt: "-rotate-3" },
+  { color: "bg-brand-orange", tilt: undefined },
+  { color: "bg-brand-cardinal", tilt: "rotate-1" },
+];
+---
+
+<section id={SECTIONS.partners.id} class="scroll-mt-11 overflow-hidden bg-base-200">
+  <div
+    class="mx-auto flex max-w-311 flex-col gap-8 px-5 py-9 md:gap-10 md:px-8 md:py-12 wide:gap-10 wide:px-15 wide:pt-7 wide:pb-24"
+  >
+    <div
+      class="grid items-center gap-5 md:grid-cols-[1fr_264px] md:gap-6 wide:grid-cols-[743fr_361fr] wide:gap-5"
+    >
+      <SectionIntro
+        eyebrow={partners.eyebrow}
+        heading={partners.heading}
+        body={partners.body}
+        display
+        class="bg-base-100 px-4.5 py-5 md:px-6 wide:gap-2"
+      />
+      <figure
+        class="relative mx-auto grid w-full max-w-85 place-items-center py-2.5 wide:max-w-none wide:py-0"
+      >
+        <div
+          class="absolute inset-x-[6%] inset-y-2.5 -rotate-[2.5deg] bg-brand-orange md:inset-x-[2.3%] wide:inset-x-[2%] wide:inset-y-1.5 wide:-rotate-2"
+          aria-hidden="true"
+        >
+        </div>
+        <div
+          class="relative flex w-[82.6%] flex-col gap-1.75 bg-base-100 px-4.5 py-2.75 md:w-[88.6%] md:gap-1.5 md:px-3.75 md:py-2.25 wide:w-78 wide:gap-2 wide:px-5 wide:py-3"
+        >
+          <CroppedPhoto
+            image={jornadaVoluntariado}
+            alt={partners.photo.alt}
+            crop="w-[104.57%] left-[-5%] top-[-14.48%]"
+            sizes="285px"
+            class="aspect-219/92"
+          />
+          <figcaption
+            class="-skew-x-6 text-[10px] leading-3.5 font-bold tracking-[0.13em] uppercase"
+          >
+            {partners.photo.label}
+          </figcaption>
+        </div>
+      </figure>
+    </div>
+    <ul
+      class="flex flex-wrap justify-center gap-x-4 gap-y-8 py-0.5 md:gap-x-6 md:gap-y-10 md:py-1 wide:justify-start wide:gap-x-7 wide:gap-y-25.5 wide:py-0"
+    >
+      {
+        PARTNERS.map((partner, index) => (
+          <li class="w-[46.3%] md:w-[30.1%] wide:w-[31.4%]">
+            <PartnerCard
+              partner={partner}
+              {...CARD_STYLES[index % CARD_STYLES.length]}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

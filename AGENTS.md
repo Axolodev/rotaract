@@ -29,7 +29,7 @@ Astro 7 + Tailwind CSS v4 (via `@tailwindcss/vite`) + daisyUI 5. Theme config (t
 
 ```
 src/pages/*.astro
-  → src/layouts/HomeLayout.astro  (Navbar + <main> + Footer)
+  → src/layouts/HomeLayout.astro  (Navbar + <main> + Footer; takes title/description)
     → src/layouts/BaseLayout.astro  (<html lang>, global.css, metadata)
 ```
 
@@ -46,7 +46,11 @@ The site is Spanish-only for now, but no copy is hardcoded in components:
 
 ### Navigation
 
-`src/consts/navLinks.ts` holds `SECTIONS`, the single source for the home page's sections and their anchor ids. Navbar and Footer render `getNavLinks(locale)`; each section component in `src/components/sections/` uses its `SECTIONS.<key>.id` as its `id`. Edit `SECTIONS` to change links.
+Pages: `/` (home) and `/nosotros` (sections in `src/components/sections/about/`).
+
+`src/consts/navLinks.ts` holds `SECTIONS`, the single source for the linked sections: anchor id and the page each lives on. Navbar and Footer render `getNavLinks(locale, pathname)`, which gives a bare `#anchor` on the section's own page and the full URL elsewhere; use `getSectionHref` for a single link. Each section component uses its `SECTIONS.<key>.id` as its `id`. Edit `SECTIONS` to change links.
+
+The navbar marks the link of the `main > section` in view as current. A section without its own link names one with `data-nav-section`.
 
 Below `md` the sticky link bar collapses into a "Menú" hamburger button (`Navbar.astro`) that opens the links as a vertical list, followed by the language selector (hidden from the white header row below `md`; the join button stays in the header at every size); it closes on link click, Escape or a click outside. It opens without animation.
 
@@ -64,13 +68,15 @@ The site uses **Sveltia CMS** through `astro-loader-sveltia-cms`, set up as in t
 ### Components
 
 - `src/components/Clipping.astro`: the scrapbook photo (rotated colored paper + photo + tape, optionally a polaroid frame with a caption). Every section builds its photos from it; rotation/color classes are passed in.
-- `src/components/SectionIntro.astro`: eyebrow + heading + body block that opens a section.
+- `src/components/CroppedPhoto.astro`: a photo zoomed into one area (Figma image crop); `Clipping` uses it through its `crop` prop.
+- `src/components/SectionIntro.astro`: eyebrow + heading + body block that opens a section (`display` for the larger /nosotros headings).
+- `src/components/Postcard.astro` / `PartnerCard.astro`: sister clubs and partners on `/nosotros`; their data is in `src/consts/sisterClubs.ts` and `partners.ts` (still design placeholders).
 - `src/components/LanguageSelector.astro`: renders every locale in `LOCALES` (flags in `src/i18n/flags.ts`).
 - Images live in `src/assets/` and go through `astro:assets` (`<Image>`), never `public/`.
 
 ### Style conventions
 
-Prefer Tailwind utility classes (and daisyUI theme colors) over `style=` attributes; use `style=` only for genuinely dynamic values. Brand colors are `brand-*` and hero paper tints `paper-*` (both in `@theme` in `global.css`). Font: Open Sans via the Astro Fonts API (`astro.config.mjs`).
+Prefer Tailwind utility classes (and daisyUI theme colors) over `style=` attributes; use `style=` only for genuinely dynamic values. Brand colors are `brand-*` and hero paper tints `paper-*` (both in `@theme` in `global.css`). The `wide:` breakpoint (1200px) switches `/nosotros` to its desktop design. Font: Open Sans via the Astro Fonts API (`astro.config.mjs`).
 
 ### Animations
 
